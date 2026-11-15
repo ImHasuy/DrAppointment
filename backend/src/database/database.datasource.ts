@@ -4,7 +4,7 @@ import {PatientEntity} from "../patient/entities/patient.entity";
 import {ExaminationEntity} from "../examination/entities/examination.entity";
 
 export default new DataSource({
-    type: 'mysql',
+    type: 'postgres',
     host: process.env['DATABASE_HOST'],
     port: +(process.env['DATABASE_PORT'] ?? 3306),
     username: process.env['DATABASE_USERNAME'],

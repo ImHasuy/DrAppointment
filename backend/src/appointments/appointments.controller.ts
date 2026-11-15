@@ -6,16 +6,24 @@ import {
   Patch,
   Param,
   Delete,
-  HttpStatus,
+  HttpStatus, UseGuards,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
+import {ApiTags, ApiOperation, ApiResponse, ApiParam, ApiBearerAuth} from '@nestjs/swagger';
 import { AppointmentsService } from './appointments.service';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { UpdateAppointmentDto } from './dto/update-appointment.dto';
 import { AppointmentEntity } from './entities/appointment.entity';
+import {HasRoles, JwtAuthGuard, Role, RolesGuard} from "../auth";
 
+
+@Controller({
+  version: '1',
+  path: 'appointments',
+})
+@HasRoles(Role.ADMIN)
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard, RolesGuard)
 @ApiTags('appointments')
-@Controller('appointments')
 export class AppointmentsController {
   constructor(private readonly appointmentsService: AppointmentsService) {}
 

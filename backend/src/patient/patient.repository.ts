@@ -1,36 +1,50 @@
-﻿import {Injectable} from "@nestjs/common";
-import {InjectRepository} from "@nestjs/typeorm";
-import {Repository} from "typeorm";
-import {PatientEntity} from "./entities/patient.entity";
-import {CreatePatientDto} from "./dto/create-patient.dto";
-import {UpdatePatientDto} from "./dto/update-patient.dto";
-
+﻿import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { PatientEntity } from './entities/patient.entity';
+import { CreatePatientDto } from './dto/create-patient.dto';
+import { UpdatePatientDto } from './dto/update-patient.dto';
 
 @Injectable()
 export class PatientRepository {
-    constructor(
-        @InjectRepository(PatientEntity)
-        private readonly repository: Repository<PatientEntity>,
-    ) {}
+  constructor(
+    @InjectRepository(PatientEntity)
+    private readonly repository: Repository<PatientEntity>,
+  ) {}
 
-    create(createPatientDto: CreatePatientDto) {
-        return 'This action adds a new patient';
+  async create(createPatientDto: CreatePatientDto): Promise<PatientEntity> {
+    const patient = this.repository.create(createPatientDto);
+    const saved = await this.repository.save(patient);
+    return (await this.findOne(saved.id)) ?? saved;
+  }
+
+  async findAll(): Promise<PatientEntity[]> {
+    return await this.repository.find();
+  }
+
+  async findOne(id: string): Promise<PatientEntity | null> {
+    return await this.repository.findOne({ where: { id } });
+  }
+
+  async update(id: string, updatePatientDto: UpdatePatientDto): Promise<PatientEntity | null> {
+    const patient = await this.repository.findOne({ where: { id } });
+    if (!patient) {
+      return null;
     }
 
-    findAll() {
-        return `This action returns all patient`;
-    }
+    this.repository.merge(patient, updatePatientDto);
+    await this.repository.save(patient);
+    return await this.findOne(id);
+  }
 
-    findOne(id: number) {
-        return `This action returns a #${id} patient`;
+  async remove(id: string): Promise<PatientEntity | null> {
+    const patient = await this.repository.findOne({ where: { id } });
+    if (!patient) {
+      return null;
     }
-
-    update(id: number, updatePatientDto: UpdatePatientDto) {
-        return `This action updates a #${id} patient`;
-    }
-
-    remove(id: number) {
-        return `This action removes a #${id} patient`;
-    }
-
+    // PatientEntity has no @DeleteDateColumn, so a soft delete is not possible.
+    // TypeORM clears the id on the removed instance, so it is restored for the response.
+    const removed = await this.repository.remove(patient);
+    return { ...removed, id };
+  }
 }

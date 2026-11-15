@@ -1,7 +1,15 @@
-﻿import {Column, CreateDateColumn, DeleteDateColumn, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn} from "typeorm";
+﻿import {
+    Column,
+    CreateDateColumn,
+    DeleteDateColumn,
+    Entity,
+    OneToMany,
+    PrimaryGeneratedColumn,
+    UpdateDateColumn
+} from "typeorm";
 import {AppointmentEntity} from "../../appointments/entities/appointment.entity";
 
-
+@Entity()
 export class ExaminationEntity{
     @PrimaryGeneratedColumn("uuid")
     id: string;
