@@ -1,0 +1,92 @@
+<div class="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
+  <a routerLink="/" class="text-sm font-medium text-slate-500 hover:text-teal-700">&larr; Vissza a főoldalra</a>
+  <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">Időpontfoglalás</h1>
+  <p class="mt-2 text-slate-600">
+    Válasszon egy napot a naptárban (hétfőtől péntekig), majd egy szabad időpontot.
+  </p>
+
+  @if (store.loadError()) {
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-rose-50 p-4 text-sm text-rose-800 ring-1 ring-rose-200" role="alert">
+      <span>Nem sikerült betölteni a foglalási adatokat. Kérjük, próbálja újra.</span>
+      <button type="button" (click)="store.reload()" class="rounded-lg bg-white px-3 py-1.5 font-medium ring-1 ring-rose-200 hover:bg-rose-100">
+        Újrapróbálás
+      </button>
+    </div>
+  }
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+    <!-- 1. Nap -->
+    <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+      <h2 class="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+        <span class="grid size-6 place-items-center rounded-full bg-teal-600 text-xs text-white">1</span>
+        Nap kiválasztása
+      </h2>
+      <app-calendar
+        [month]="store.month()"
+        [availability]="store.availability()"
+        [selected]="store.selectedDate()"
+        [loading]="store.loading()"
+        (monthChange)="store.changeMonth($event)"
+        (dateSelected)="store.selectDate($event)"
+      />
+    </section>
+
+    <!-- 2. Időpont + 3. Megjegyzés -->
+    <section class="flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+      <h2 class="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+        <span
+          class="grid size-6 place-items-center rounded-full text-xs"
+          [class]="store.selectedDate() ? 'bg-teal-600 text-white' : 'bg-slate-200 text-slate-500'"
+        >2</span>
+        Időpont kiválasztása
+      </h2>
+
+      @if (store.selectedDate(); as date) {
+        <app-time-slot-picker
+          [date]="date"
+          [availability]="store.availability()"
+          [selected]="store.selectedTime()"
+          [disabled]="store.loading()"
+          (timeSelected)="store.selectTime($event)"
+        />
+
+        <div class="mt-8 border-t border-slate-100 pt-6">
+          <app-comment-field
+            [value]="store.comment()"
+            [maxLength]="commentMaxLength"
+            [active]="!!store.selectedTime()"
+            (valueChange)="store.setComment($event)"
+          />
+        </div>
+
+        <div class="mt-auto flex flex-col-reverse items-stretch gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-sm text-slate-500">
+            @if (store.selectedTime(); as time) {
+              Kiválasztva: <span class="font-semibold text-slate-800">{{ time }}</span>
+            } @else {
+              Válasszon egy szabad időpontot.
+            }
+          </p>
+          <button
+            type="button"
+            (click)="openConfirm()"
+            [disabled]="!store.summary()"
+            class="rounded-xl bg-teal-600 px-6 py-3 font-semibold text-white shadow-lg shadow-teal-600/25 transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+          >
+            Tovább a foglaláshoz
+          </button>
+        </div>
+      } @else {
+        <div class="grid flex-1 place-items-center rounded-xl border-2 border-dashed border-slate-200 p-10 text-center">
+          <div>
+            <svg viewBox="0 0 24 24" class="mx-auto size-10 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+            </svg>
+            <p class="mt-3 font-medium text-slate-700">Először válasszon egy napot</p>
+            <p class="mt-1 text-sm text-slate-500">A kiválasztott nap szabad időpontjai itt jelennek meg.</p>
+          </div>
+        </div>
+      }
+    </section>
+  </div>
+</div>

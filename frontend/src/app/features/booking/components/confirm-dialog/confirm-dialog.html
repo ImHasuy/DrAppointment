@@ -1,0 +1,85 @@
+@switch (state()) {
+  @case ('success') {
+    <div class="text-center" role="status" aria-live="assertive">
+      <div class="mx-auto grid size-16 place-items-center rounded-full bg-emerald-100 text-emerald-600">
+        <svg viewBox="0 0 24 24" class="size-9" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+        </svg>
+      </div>
+      <h2 id="confirm-dialog-title" class="mt-5 text-2xl font-bold text-slate-900">Sikeres foglalás!</h2>
+      <p class="mt-2 text-slate-600">
+        Időpontja rögzítve: <span class="font-semibold text-slate-800">{{ dateLabel }}, {{ timeLabel }}</span>
+      </p>
+      <p class="mt-6 text-sm text-slate-500">
+        {{ countdown.remaining() }} másodperc múlva visszairányítjuk a főoldalra.
+      </p>
+      <button type="button" (click)="goHome()" class="mt-3 text-sm font-medium text-teal-700 hover:underline">
+        Vissza a főoldalra most
+      </button>
+    </div>
+  }
+
+  @case ('error') {
+    <div class="text-center" role="alert">
+      <div class="mx-auto grid size-16 place-items-center rounded-full bg-rose-100 text-rose-600">
+        <svg viewBox="0 0 24 24" class="size-9" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </div>
+      <h2 id="confirm-dialog-title" class="mt-5 text-2xl font-bold text-slate-900">Sikertelen foglalás</h2>
+      <p class="mt-2 text-slate-600">{{ errorMessage() }}</p>
+      <p class="mt-6 text-sm text-slate-500">
+        {{ countdown.remaining() }} másodperc múlva visszairányítjuk a főoldalra.
+      </p>
+      <button type="button" (click)="goHome()" class="mt-3 text-sm font-medium text-teal-700 hover:underline">
+        Vissza a főoldalra most
+      </button>
+    </div>
+  }
+
+  @default {
+    <h2 id="confirm-dialog-title" class="text-xl font-bold text-slate-900">Foglalás véglegesítése</h2>
+    <p class="mt-1 text-sm text-slate-500">Kérjük, ellenőrizze az adatokat a foglalás előtt.</p>
+
+    <dl class="mt-6 divide-y divide-slate-100 rounded-xl bg-slate-50 px-4 ring-1 ring-slate-200">
+      <div class="flex justify-between gap-4 py-3">
+        <dt class="text-sm text-slate-500">Nap</dt>
+        <dd class="text-right text-sm font-semibold text-slate-900">{{ dateLabel }}</dd>
+      </div>
+      <div class="flex justify-between gap-4 py-3">
+        <dt class="text-sm text-slate-500">Időpont</dt>
+        <dd class="text-sm font-semibold tabular-nums text-slate-900">{{ timeLabel }}</dd>
+      </div>
+      <div class="py-3">
+        <dt class="text-sm text-slate-500">Megjegyzés</dt>
+        <dd class="mt-1 whitespace-pre-line break-words text-sm text-slate-800">
+          {{ summary.comment || '–' }}
+        </dd>
+      </div>
+    </dl>
+
+    <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+      <button
+        type="button"
+        (click)="cancel()"
+        [disabled]="state() === 'submitting'"
+        class="rounded-xl px-5 py-2.5 font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 disabled:opacity-50"
+      >
+        Mégse
+      </button>
+      <button
+        type="button"
+        (click)="confirm()"
+        [disabled]="state() === 'submitting'"
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 font-semibold text-white shadow-lg shadow-teal-600/25 hover:bg-teal-700 disabled:opacity-70"
+      >
+        @if (state() === 'submitting') {
+          <span class="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span>
+          Foglalás folyamatban…
+        } @else {
+          Foglalás megerősítése
+        }
+      </button>
+    </div>
+  }
+}

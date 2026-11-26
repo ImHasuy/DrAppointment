@@ -1,0 +1,83 @@
+<section class="hero flex w-full flex-1 items-center">
+  <div class="blob left-[-6rem] top-24 size-80 bg-teal-300" aria-hidden="true"></div>
+  <div class="blob bottom-[-4rem] right-[-4rem] size-96 bg-sky-300 [animation-delay:-7s]" aria-hidden="true"></div>
+
+  <div class="w-full px-5 py-16 sm:px-8 sm:py-20 lg:px-[5vw]">
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-[5vw]">
+      <!-- Szöveg -->
+      <div class="text-center lg:text-left">
+
+        <h1 class="text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl xl:text-7xl">
+          Üdvözöljük rendelőnkben!
+        </h1>
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-8 text-slate-600 lg:mx-0 2xl:max-w-2xl 2xl:text-xl 2xl:leading-9">
+          Foglaljon időpontot egyszerűen, sorban állás és telefonálás nélkül. Válassza ki az Önnek
+          megfelelő napot és időpontot, mi pedig várjuk a rendelőben.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+          <a
+            routerLink="/foglalas"
+            class="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-teal-600/25 transition hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+          >
+            Időpontot foglalok
+            <svg viewBox="0 0 20 20" class="size-5" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.64l-3.97-3.97a.75.75 0 1 1 1.06-1.06l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06l3.97-3.97H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Rendelési idő kártya -->
+      <div class="relative mx-auto w-full max-w-md lg:mr-0 lg:max-w-xl 2xl:max-w-2xl">
+        <div class="absolute -inset-4 -z-10 rotate-3 rounded-[2rem] bg-gradient-to-br from-teal-200/60 to-sky-200/60" aria-hidden="true"></div>
+        <div class="rounded-3xl bg-white/85 p-6 shadow-xl ring-1 ring-slate-200/70 backdrop-blur sm:p-8">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="text-lg font-semibold text-slate-900">Rendelési idő</h2>
+            <span class="rounded-full bg-teal-50 px-3 py-1 text-xs font-medium">
+              {{ slotMinutes }} perces időpontok
+            </span>
+          </div>
+          <ul class="mt-6 divide-y divide-slate-100">
+            @for (day of week; track day.name) {
+              <li
+                class="-mx-3 flex items-center justify-between gap-4 rounded-xl px-3 py-3 text-sm"
+                [class.bg-teal-50]="day.isToday"
+              >
+                <span class="font-medium" [class]="day.hours.length ? 'text-slate-800' : 'text-slate-400'">
+                  {{ day.name }}
+                  @if (day.isToday) {
+                    <span class="ml-1 text-xs font-normal text-teal-700">(ma)</span>
+                  }
+                </span>
+                @if (day.hours.length) {
+                  <span class="flex flex-wrap justify-end gap-1.5">
+                    @for (range of day.hours; track range) {
+                      <span class="rounded-md bg-slate-100 px-2 py-0.5 tabular-nums text-slate-700">{{ range }}</span>
+                    }
+                  </span>
+                } @else {
+                  <span class="text-slate-400">Zárva</span>
+                }
+              </li>
+            }
+          </ul>
+          <a
+            routerLink="/foglalas"
+            class="mt-6 flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+          >
+            Szabad időpontok megtekintése
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <ul class="mt-16 grid gap-4 sm:grid-cols-3 lg:mt-20 2xl:gap-6">
+      @for (item of highlights; track item.title) {
+        <li class="rounded-2xl bg-white/70 p-5 text-center shadow-sm ring-1 ring-slate-200/70 backdrop-blur sm:text-left">
+          <h2 class="font-semibold text-slate-900">{{ item.title }}</h2>
+          <p class="mt-1 text-sm text-slate-600">{{ item.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

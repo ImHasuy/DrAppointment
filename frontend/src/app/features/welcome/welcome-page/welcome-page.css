@@ -1,0 +1,47 @@
+:host {
+  display: flex;
+  flex: 1;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(60rem 40rem at 10% -10%, #99f6e4 0%, transparent 60%),
+    radial-gradient(50rem 35rem at 110% 20%, #bae6fd 0%, transparent 55%),
+    radial-gradient(40rem 30rem at 50% 120%, #c7d2fe 0%, transparent 60%),
+    linear-gradient(160deg, #f0fdfa 0%, #f8fafc 50%, #eef2ff 100%);
+}
+
+/* Subtle repeating "+" pattern */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M22 18h4v4h4v4h-4v4h-4v-4h-4v-4h4z' fill='%230d9488' fill-opacity='0.18'/%3E%3C/svg%3E");
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.blob {
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: float 14s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  to {
+    transform: translate3d(2rem, -1.5rem, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}

@@ -1,0 +1,30 @@
+<div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+  <p class="text-lg font-semibold text-slate-900">{{ dateLabel() }}</p>
+  <p class="text-sm text-slate-500">{{ freeCount() }} szabad időpont</p>
+</div>
+
+<div class="space-y-5">
+  @for (group of periods(); track group.period.label) {
+    <div>
+      <h3 class="mb-2 text-sm font-medium text-slate-600">
+        {{ group.period.label }} <span class="text-slate-400">({{ group.period.range }})</span>
+      </h3>
+      <div class="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
+        @for (slot of group.slots; track slot.time.totalMinutes) {
+          <button
+            type="button"
+            (click)="pick(slot)"
+            [disabled]="!slot.isAvailable || disabled()"
+            [title]="slot.unavailableReason ?? ''"
+            [attr.aria-pressed]="isSelected(slot)"
+            [attr.aria-label]="ariaLabel(slot)"
+            class="rounded-lg px-2 py-2 text-sm font-medium tabular-nums transition"
+            [class]="slotClass(slot)"
+          >
+            {{ slot.time }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>
